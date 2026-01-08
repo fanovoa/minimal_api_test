@@ -20,7 +20,6 @@
     <Folder Include="Features\Customers\Services\" />
      <Folder Include="Features\" />
     <Folder Include="Features\Products\" />
-    <Folder Include="Features\Products\Endpoints\" />
      <Folder Include="Features\" />
     <Folder Include="Features\Orders\" />
     <Folder Include="Features\Orders\Endpoints\" />

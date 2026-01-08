@@ -1,4 +1,5 @@
 using Scalar.AspNetCore;
+using Shop.Api.Features.Products.Endpoints;
 using Shop.Api.Features.Products.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,6 +19,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapGet("/", () => "Shop API is running!");
+app.MapProductsEndPoint();
 
 app.Run();
 
