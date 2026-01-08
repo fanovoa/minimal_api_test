@@ -2,7 +2,7 @@
 
 public class Customer(int id, string? name, string? email)
 {
-    public int Id { get; set; } = id;
-    public string? Name { get; set; } = name;
-    public string? Email { get; set; } = email;
+    public int Id { get; } = id;
+    public string? Name { get; } = name;
+    public string? Email { get; } = email;
 }
