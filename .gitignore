@@ -1,0 +1,50 @@
+## --- [ Compilación y Binarios ] ---
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+
+## --- [ ASP.NET Core ] ---
+appsettings.Development.json
+appsettings.Local.json
+*.log
+logs/
+wwwroot/lib/
+
+## --- [ JetBrains / Rider ] ---
+*.sln.iml
+.idea/
+**/.idea/
+*.iml
+.idea/.idea.Shop/.idea/*
+
+## --- [ Visual Studio ] ---
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+
+## --- [ Visual Studio Code ] ---
+.vscode/
+# !.vscode/launch.json
+
+## --- [ Paquetes NuGet ] ---
+*.nupkg
+**/packages/*
+!**/packages/build/
+
+## --- [ Pruebas y Publicación ] ---
+TestResults/
+publish/
+*.pfx
+*.publishsettings
+
+## --- [ Sistema ] ---
+.DS_Store
+thumbs.db
+.env

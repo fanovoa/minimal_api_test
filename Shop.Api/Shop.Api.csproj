@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.1" />
+    <PackageReference Include="Scalar.AspNetCore" Version="2.12.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Data\" />
+    <Folder Include="Features\" />
+    <Folder Include="Features\Customers\" />
+    <Folder Include="Features\Customers\Endpoints\" />
+    <Folder Include="Features\Customers\Models\" />
+    <Folder Include="Features\Customers\Services\" />
+     <Folder Include="Features\" />
+    <Folder Include="Features\Products\" />
+    <Folder Include="Features\Products\Endpoints\" />
+    <Folder Include="Features\Products\Services\" />
+     <Folder Include="Features\" />
+    <Folder Include="Features\Orders\" />
+    <Folder Include="Features\Orders\Endpoints\" />
+    <Folder Include="Features\Orders\Models\" />
+    <Folder Include="Features\Orders\Services\" />
+  </ItemGroup>
+
+</Project>
