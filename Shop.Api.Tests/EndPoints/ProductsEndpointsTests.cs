@@ -121,10 +121,29 @@ public class ProductsEndpointsTests
         notFound.StatusCode.Should().Be(StatusCodes.Status404NotFound);
         
     }
-    [Fact(Skip = "Pendiente de implementación")]
+
+    [Fact]
     public void DeleteProduct_ReturnsNoContent_WhenDeletionSucceeds()
-    {}
-    [Fact(Skip = "Pendiente de implementación")]
+    {
+        var serviceMock = new Mock<IProductService>();
+        serviceMock.Setup(s => s.DeleteProduct(1)).Returns(true);
+        
+        var result = ProductsEndPoints.Delete(1, serviceMock.Object);
+        
+        var noContent = result.Should().BeOfType<NoContent>().Subject;
+        noContent.StatusCode.Should().Be(StatusCodes.Status204NoContent);
+        
+    }
+
+    [Fact]
     public void DeleteProduct_ReturnsNotFound_WhenDeletionFails()
-    {}
+    {
+        var serviceMock = new Mock<IProductService>();
+        serviceMock.Setup(s => s.DeleteProduct(It.IsAny<int>())).Returns(false);
+        
+        var result = ProductsEndPoints.Delete(900, serviceMock.Object); 
+        
+        var notFound = result.Should().BeOfType<NotFound>().Subject;
+        notFound.StatusCode.Should().Be(StatusCodes.Status404NotFound);
+    }
 }

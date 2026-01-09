@@ -58,7 +58,7 @@ public static class ProductsEndPoints
         return !update ? Results.NotFound() : GetProductById(id, productServices);
     }
 
-    private static IResult Delete(int id, IProductService productServices)
+    public static IResult Delete(int id, IProductService productServices)
     {
         var deleted = productServices.DeleteProduct(id);
         return !deleted ? Results.NotFound() : Results.NoContent();
