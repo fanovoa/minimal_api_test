@@ -17,6 +17,7 @@ global using Microsoft.AspNetCore.Http.HttpResults;
 
 global using Moq;
 global using Xunit;
+global using System.Net;
 global using System.Net.Http.Json;
 global using Microsoft.AspNetCore.Mvc.Testing;
 global using Microsoft.AspNetCore.Builder;
