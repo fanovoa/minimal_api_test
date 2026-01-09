@@ -1,0 +1,97 @@
+{
+  "role": "user",
+  "goal": "Generar un README.md atractivo y completo para el proyecto Shop.Api, una Minimal API en .NET.",
+  "context": {
+    "projectName": "Shop.Api",
+    "projectType": "Minimal API en .NET",
+    "solutionStructure": [
+      "Shop/",
+      "  Shop.Api/",
+      "    Data/",
+      "      InMemoryDataSeeder.cs",
+      "    Features/",
+      "      Customers/",
+      "        Endpoints/",
+      "        Models/",
+      "        Services/",
+      "      Orders/",
+      "        Endpoints/",
+      "        Models/",
+      "        Services/",
+      "      Products/",
+      "        Endpoints/",
+      "        Models/",
+      "        Services/",
+      "    appsettings.json",
+      "    Shop.Api.http",
+      "    Program.cs"
+    ],
+    "notes": [
+      "La API está organizada por Features (Products, Customers, Orders).",
+      "Existe una clase InMemoryDataSeeder para cargar datos de ejemplo.",
+      "El README debe estar pensado para usuarios que bajaran el proyecto, incluso que estén aprendiendo Minimal API"
+    ]
+  },
+  "instructions": [
+    "Analiza el código del proyecto, especialmente Program.cs, las carpetas Features/* y Data/InMemoryDataSeeder.cs, para entender cómo funciona la API.",
+    "No inventes endpoints ni funcionalidades: describe únicamente lo que realmente exista en el código.",
+    "Genera el README.md en español neutro, usando formato Markdown estándar.",
+    "Escribe de forma clara y pedagógica, pensando en programadores de nivel junior-intermedio.",
+    "Incluye ejemplos de uso de la API con solicitudes HTTP (por ejemplo, bloques de código con curl o ejemplos usando el archivo Shop.Api.http).",
+    "Si detectas que aún no hay pruebas automatizadas, deja una sección preparada para 'Pruebas automatizadas' indicando que se agregarán más adelante.",
+    "Utiliza tablas Markdown cuando sea útil (por ejemplo para listar endpoints).",
+    "Incluye fragmentos de código C# solo cuando ayuden a entender la estructura de la Minimal API o los modelos principales.",
+    "No incluyas información sensible ni secretos de configuración.",
+    "Asegúrate de que el README generado sea autocontenido: alguien que clone el repositorio debería poder entender el proyecto y ejecutarlo solo leyendo este archivo."
+  ],
+  "readme_structure": [
+    {
+      "title": "# Shop.Api",
+      "description": "Título principal del proyecto y una descripción corta (1 a 3 líneas) que explique que es una Minimal API de ejemplo para una tienda en línea (productos, clientes y órdenes)."
+    },
+    {
+      "title": "## Características principales",
+      "description": "Lista en viñetas las características clave de la API (arquitectura por features, uso de Minimal API, datos en memoria con InMemoryDataSeeder, etc.)."
+    },
+    {
+      "title": "## Arquitectura del proyecto",
+      "description": "Explica brevemente la estructura por carpetas: Data, Features/Customers, Features/Orders, Features/Products, qué se guarda en Endpoints, Models y Services. Incluye un bloque de código con el árbol de directorios simplificado."
+    },
+    {
+      "title": "## Tecnologías utilizadas",
+      "description": "Lista de tecnologías: .NET (indica la versión detectada en el proyecto), Minimal API, C#, etc."
+    },
+    {
+      "title": "## Configuración y ejecución",
+      "description": "Instrucciones paso a paso para ejecutar el proyecto: requisitos previos (SDK de .NET), comandos para restaurar dependencias y ejecutar (por ejemplo, `dotnet restore` y `dotnet run`). Menciona el puerto o la URL base que se detecte en Program.cs o launchSettings.json, si existe."
+    },
+    {
+      "title": "## Endpoints principales",
+      "description": "Tabla con columnas como Recurso, Método HTTP, Ruta y Descripción. Incluye los endpoints reales encontrados en las carpetas Features/*/Endpoints."
+    },
+    {
+      "title": "## Ejemplos de uso",
+      "description": "Incluye uno o dos ejemplos prácticos de llamadas a la API usando curl o el archivo Shop.Api.http. Muestra creación, listado o consulta de recursos (Products, Customers u Orders), según lo que exista en el código."
+    },
+    {
+      "title": "## Datos de ejemplo",
+      "description": "Describe brevemente cómo funciona InMemoryDataSeeder.cs para precargar datos en memoria y facilitar las pruebas locales."
+    },
+    {
+      "title": "## Licencia",
+      "description": "Si encuentras un archivo de licencia en el repositorio, menciona el tipo de licencia. Si no existe, indica que la licencia aún no está definida."
+    }
+  ],
+  "style_guidelines": {
+    "tone": "Profesional pero cercano, orientado a programadores.",
+    "language": "Español neutro.",
+    "format": "Markdown, con títulos claros, listas, tablas y bloques de código.",
+    "length": "README detallado pero no excesivamente largo; alrededor de 1 a 3 pantallas de scroll.",
+    "accessibility": "Utiliza frases claras, evita jerga innecesaria y explica brevemente los términos técnicos importantes."
+  },
+  "output_format": {
+    "type": "markdown",
+    "fileName": "README.md",
+    "wrapInSingleBlock": false
+  }
+}
