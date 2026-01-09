@@ -23,7 +23,7 @@ public static class ProductsEndPoints
         return Results.Ok(response);
     }
     
-    private static IResult GetProductById(int id, IProductService productServices)
+    public static IResult GetProductById(int id, IProductService productServices)
     {
         var product = productServices.GetByIdProduct(id);
         if (product is null)

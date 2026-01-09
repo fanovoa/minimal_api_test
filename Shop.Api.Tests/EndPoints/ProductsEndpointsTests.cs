@@ -28,12 +28,35 @@ public class ProductsEndpointsTests
             product.Price.Should().BeGreaterThan(0);
         });
     }
-    [Fact(Skip = "Pendiente de implementación")]
+
+    [Fact]
     public void GetProductById_ReturnsOKWhithProduct()
-    {}
-    [Fact(Skip = "Pendiente de implementación")]
+    {
+        var product = new Product(1,"Laptop",1500m,true);
+        var servicesMock = new Mock<IProductService>();
+        servicesMock.Setup(s => s.GetByIdProduct(1)).Returns(product);
+        
+        var result = ProductsEndPoints.GetProductById(1, servicesMock.Object);
+        
+        var foundProduct = result.Should().BeOfType<Ok<ProductsResponse>>().Subject;
+        foundProduct.StatusCode.Should().Be(StatusCodes.Status200OK);
+        foundProduct.Value.Should().NotBeNull();
+        
+    }
+
+    [Fact]
     public void GetProductById_ReturnsNotFound_WhenProductDoesNotExist()
-    {}
+    {
+   
+        var servicesMock = new Mock<IProductService>();
+        servicesMock.Setup(s => s.GetByIdProduct(It.IsAny<int>())).Returns((Product?)null);
+        
+        var result = ProductsEndPoints.GetProductById(56, servicesMock.Object);
+        
+        var foundProduct = result.Should().BeOfType<NotFound>().Subject;
+        foundProduct.StatusCode.Should().Be(StatusCodes.Status404NotFound);
+        
+    }
     [Fact(Skip = "Pendiente de implementación")]
     public void CreateProduct_ReturnsCreatedWithPayload()
     {}
