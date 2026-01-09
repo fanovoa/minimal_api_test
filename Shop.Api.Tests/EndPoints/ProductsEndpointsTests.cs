@@ -146,4 +146,88 @@ public class ProductsEndpointsTests
         var notFound = result.Should().BeOfType<NotFound>().Subject;
         notFound.StatusCode.Should().Be(StatusCodes.Status404NotFound);
     }
+
+    [Fact(DisplayName = "CreateProduct debe retornar BadRequest cuando el nombre está vacío")]
+    public void CreateProduct_ReturnsBadRequest_WhenNameIsEmpty()
+    {
+        var request = new CreateProductRequest("", 100m, true);
+        var serviceMock = new Mock<IProductService>(MockBehavior.Strict);
+        
+        var result = ProductsEndPoints.Create(request, serviceMock.Object);
+        
+        result.Should().BeOfType<BadRequest<string>>()
+            .Which.Value.Should().Be("Name is required");
+    }
+
+    [Fact(DisplayName = "CreateProduct debe retornar BadRequest cuando el nombre es null")]
+    public void CreateProduct_ReturnsBadRequest_WhenNameIsNull()
+    {
+        var request = new CreateProductRequest(null!, 100m, true);
+        var serviceMock = new Mock<IProductService>(MockBehavior.Strict);
+        
+        var result = ProductsEndPoints.Create(request, serviceMock.Object);
+        
+        result.Should().BeOfType<BadRequest<string>>()
+            .Which.Value.Should().Be("Name is required");
+    }
+
+    [Fact(DisplayName = "CreateProduct debe retornar BadRequest cuando el nombre es solo espacios")]
+    public void CreateProduct_ReturnsBadRequest_WhenNameIsWhitespace()
+    {
+        var request = new CreateProductRequest("   ", 100m, true);
+        var serviceMock = new Mock<IProductService>(MockBehavior.Strict);
+        
+        var result = ProductsEndPoints.Create(request, serviceMock.Object);
+        
+        result.Should().BeOfType<BadRequest<string>>()
+            .Which.Value.Should().Be("Name is required");
+    }
+
+    [Fact(DisplayName = "CreateProduct debe retornar BadRequest cuando el precio es cero")]
+    public void CreateProduct_ReturnsBadRequest_WhenPriceIsZero()
+    {
+        var request = new CreateProductRequest("Producto", 0m, true);
+        var serviceMock = new Mock<IProductService>(MockBehavior.Strict);
+        
+        var result = ProductsEndPoints.Create(request, serviceMock.Object);
+        
+        result.Should().BeOfType<BadRequest<string>>()
+            .Which.Value.Should().Be("Price must be greater than 0");
+    }
+
+    [Fact(DisplayName = "UpdateProduct debe retornar BadRequest cuando el nombre está vacío")]
+    public void UpdateProduct_ReturnsBadRequest_WhenNameIsEmpty()
+    {
+        var request = new UpdateProductRequest("", 100m, true);
+        var serviceMock = new Mock<IProductService>(MockBehavior.Strict);
+        
+        var result = ProductsEndPoints.Update(1, request, serviceMock.Object);
+        
+        result.Should().BeOfType<BadRequest<string>>()
+            .Which.Value.Should().Be("Name is required");
+    }
+
+    [Fact(DisplayName = "UpdateProduct debe retornar BadRequest cuando el precio es negativo")]
+    public void UpdateProduct_ReturnsBadRequest_WhenPriceIsNegative()
+    {
+        var request = new UpdateProductRequest("Producto", -50m, true);
+        var serviceMock = new Mock<IProductService>(MockBehavior.Strict);
+        
+        var result = ProductsEndPoints.Update(1, request, serviceMock.Object);
+        
+        result.Should().BeOfType<BadRequest<string>>()
+            .Which.Value.Should().Be("Price must be greater than 0");
+    }
+
+    [Fact(DisplayName = "UpdateProduct debe retornar BadRequest cuando el precio es cero")]
+    public void UpdateProduct_ReturnsBadRequest_WhenPriceIsZero()
+    {
+        var request = new UpdateProductRequest("Producto", 0m, true);
+        var serviceMock = new Mock<IProductService>(MockBehavior.Strict);
+        
+        var result = ProductsEndPoints.Update(1, request, serviceMock.Object);
+        
+        result.Should().BeOfType<BadRequest<string>>()
+            .Which.Value.Should().Be("Price must be greater than 0");
+    }
 }

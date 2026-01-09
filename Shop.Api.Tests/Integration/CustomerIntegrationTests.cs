@@ -73,4 +73,61 @@ public class CustomerIntegrationTests : IAsyncLifetime
         customer?.Email.Should().NotBeNullOrEmpty();
         
     }
+
+    [Fact(DisplayName = "GET /customers debe retornar Content-Type correcto")]
+    public async Task GetCustomers_ReturnsCorrectContentType()
+    {
+        var response = await _httpClient.GetAsync("/customers");
+        
+        response.Content.Headers.ContentType?.MediaType.Should().Be("application/json");
+        response.Content.Headers.ContentType?.CharSet.Should().Be("utf-8");
+    }
+
+    [Fact(DisplayName = "GET /customers/{id} con email debe tener formato válido")]
+    public async Task GetCustomerById_ValidatesEmailFormat()
+    {
+        const int customerId = 1;
+        var response = await _httpClient.GetAsync($"/customers/{customerId}");
+        var customer = await response.Content.ReadFromJsonAsync<CustomerResponse>();
+        
+        customer?.Email.Should().Contain("@");
+        customer?.Email.Should().MatchRegex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+    }
+
+    [Fact(DisplayName = "GET /customers debe verificar cantidad de clientes precargados")]
+    public async Task GetAllCustomers_VerifiesCustomerCount()
+    {
+        var response = await _httpClient.GetAsync("/customers");
+        var customers = await response.Content.ReadFromJsonAsync<List<CustomerResponse>>();
+        
+        customers.Should().NotBeNull();
+        customers!.Count.Should().BeGreaterThan(0);
+    }
+
+    [Fact(DisplayName = "GET /customers/{id} debe retornar 404 para ID cero")]
+    public async Task GetCustomerById_ReturnsNotFound_ForZeroId()
+    {
+        const int zeroId = 0;
+        var response = await _httpClient.GetAsync($"/customers/{zeroId}");
+        
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Fact(DisplayName = "GET /customers/{id} debe retornar 404 para ID inexistente")]
+    public async Task GetCustomerById_ReturnsNotFound_ForNonExistentId()
+    {
+        const int nonExistentId = 99999;
+        var response = await _httpClient.GetAsync($"/customers/{nonExistentId}");
+        
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Fact(DisplayName = "GET /customers/{id} debe retornar 404 para ID negativo")]
+    public async Task GetCustomerById_ReturnsNotFound_ForNegativeId()
+    {
+        const int negativeId = -5;
+        var response = await _httpClient.GetAsync($"/customers/{negativeId}");
+        
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
 }

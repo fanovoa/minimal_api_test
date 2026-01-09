@@ -54,4 +54,57 @@ public class CustomerEndpointsTests
         okResult.StatusCode.Should().Be(StatusCodes.Status404NotFound);
        
     }
+
+    [Fact(DisplayName = "GetAllCustomers debe retornar estructura JSON correcta")]
+    public void GetAllCustomers_ReturnsCorrectJsonStructure()
+    {
+        var customers = new[]
+        {
+            new Customer(1, "Pedro", "pedro@test.com"),
+            new Customer(2, "Maria", "maria@test.com")
+        };
+
+        var servicesMock = new Mock<ICustomerService>();
+        servicesMock.Setup(s => s.GetAll()).Returns(customers);
+        
+        var result = CustomerEndPoints.GetAllCustomers(servicesMock.Object);
+        var okResult = result.Should().BeOfType<Ok<IEnumerable<CustomerResponse>>>().Subject;
+        
+        okResult.Value.Should().HaveCount(2);
+        okResult.Value.First().Should().BeEquivalentTo(new CustomerResponse(1, "Pedro", "pedro@test.com"));
+    }
+
+    [Fact(DisplayName = "GetCustomerById debe retornar NotFound para ID negativo")]
+    public void GetCustomerById_ReturnsNotFound_ForNegativeId()
+    {
+        var servicesMock = new Mock<ICustomerService>();
+        servicesMock.Setup(s => s.GetById(-1)).Returns((Customer?)null);
+        
+        var result = CustomerEndPoints.GetCustomer(-1, servicesMock.Object);
+        
+        result.Should().BeOfType<NotFound>();
+    }
+
+    [Fact(DisplayName = "GetCustomerById debe retornar NotFound para ID cero")]
+    public void GetCustomerById_ReturnsNotFound_ForZeroId()
+    {
+        var servicesMock = new Mock<ICustomerService>();
+        servicesMock.Setup(s => s.GetById(0)).Returns((Customer?)null);
+        
+        var result = CustomerEndPoints.GetCustomer(0, servicesMock.Object);
+        
+        result.Should().BeOfType<NotFound>();
+    }
+
+    [Fact(DisplayName = "GetAllCustomers debe retornar lista vacía cuando no hay clientes")]
+    public void GetAllCustomers_ReturnsEmptyList_WhenNoCustomers()
+    {
+        var servicesMock = new Mock<ICustomerService>();
+        servicesMock.Setup(s => s.GetAll()).Returns(Array.Empty<Customer>());
+        
+        var result = CustomerEndPoints.GetAllCustomers(servicesMock.Object);
+        var okResult = result.Should().BeOfType<Ok<IEnumerable<CustomerResponse>>>().Subject;
+        
+        okResult.Value.Should().BeEmpty();
+    }
 }

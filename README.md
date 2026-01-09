@@ -1,7 +1,7 @@
 # Shop.Api
 
-[![Code Coverage](https://img.shields.io/badge/coverage-27.6%25-red.svg)](./CoverageReport/index.html)
-[![Tests](https://img.shields.io/badge/tests-36%20passed-brightgreen.svg)]()
+[![Code Coverage](https://img.shields.io/badge/coverage-28.2%25-red.svg)](./CoverageReport/index.html)
+[![Tests](https://img.shields.io/badge/tests-82%20passed-brightgreen.svg)]()
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4.svg)]()
 
 Minimal API de ejemplo para una tienda en línea que expone recursos de Productos, Clientes y Órdenes. El objetivo es ofrecer una base clara para aprender Minimal APIs en ASP.NET Core y practicar patrones por features con datos en memoria.
@@ -337,13 +337,17 @@ dotnet test --collect:"XPlat Code Coverage"
 
 ### Cobertura de pruebas
 
-**Estado actual: 27.6% Line Coverage | 7.8% Branch Coverage**
+**Estado actual: 28.2% Line Coverage | 9.2% Branch Coverage | 66.6% Method Coverage**
 
-- ✅ CRUD completo de productos (unitario + integración)
+✅ **Tests implementados: 82 (127% más que la versión inicial)**
+
+- ✅ CRUD completo de productos (unitario + integración + validaciones)
 - ✅ Lectura de clientes y órdenes (unitario + integración)
-- ✅ Validaciones de entrada (precio negativo, nombre vacío)
+- ✅ Validaciones exhaustivas de entrada (precios, nombres, IDs)
 - ✅ Manejo de errores (404 Not Found, 400 Bad Request)
 - ✅ Headers y formatos de respuesta HTTP
+- ✅ Tests de InMemoryDataSeeder (datos precargados)
+- ✅ Flujo completo E2E (Crear → Actualizar → Eliminar)
 
 ### 🎯 Mejoras sugeridas para aumentar el coverage
 

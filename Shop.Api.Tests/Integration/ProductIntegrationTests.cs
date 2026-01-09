@@ -94,4 +94,96 @@ public class ProductIntegrationTests : IAsyncLifetime
         response.Content.Headers.ContentType?.MediaType.Should().Be("application/json");
         
     }
+
+    [Fact(DisplayName = "POST /products con nombre vacío debe retornar 400 Bad Request")]
+    public async Task CreateProduct_ReturnsBadRequest_WhenNameIsEmpty()
+    {
+        var invalidProduct = new { name = "", price = 100m, inStock = true };
+        var response = await _httpClient.PostAsJsonAsync("/products", invalidProduct);
+        
+        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        var content = await response.Content.ReadAsStringAsync();
+        content.Should().Contain("Name is required");
+    }
+
+    [Fact(DisplayName = "POST /products con precio cero debe retornar 400 Bad Request")]
+    public async Task CreateProduct_ReturnsBadRequest_WhenPriceIsZero()
+    {
+        var invalidProduct = new { name = "Producto", price = 0m, inStock = true };
+        var response = await _httpClient.PostAsJsonAsync("/products", invalidProduct);
+        
+        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        var content = await response.Content.ReadAsStringAsync();
+        content.Should().Contain("Price must be greater than 0");
+    }
+
+    [Fact(DisplayName = "POST /products con precio negativo debe retornar 400 Bad Request")]
+    public async Task CreateProduct_ReturnsBadRequest_WhenPriceIsNegative()
+    {
+        var invalidProduct = new { name = "Producto", price = -50m, inStock = true };
+        var response = await _httpClient.PostAsJsonAsync("/products", invalidProduct);
+        
+        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+    }
+
+    [Fact(DisplayName = "GET /products/{id} con ID negativo debe retornar 404 Not Found")]
+    public async Task GetProductById_ReturnsNotFound_ForNegativeId()
+    {
+        const int negativeId = -1;
+        var response = await _httpClient.GetAsync($"/products/{negativeId}");
+        
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Fact(DisplayName = "DELETE /products/{id} debe retornar 404 cuando el producto no existe")]
+    public async Task DeleteProduct_ReturnsNotFound_WhenProductDoesNotExist()
+    {
+        const int nonExistentId = 99999;
+        var response = await _httpClient.DeleteAsync($"/products/{nonExistentId}");
+        
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Fact(DisplayName = "PUT /products/{id} con nombre vacío debe retornar 400 Bad Request")]
+    public async Task UpdateProduct_ReturnsBadRequest_WhenNameIsEmpty()
+    {
+        const int productId = 1;
+        var invalidUpdate = new { name = "", price = 100m, inStock = true };
+        var response = await _httpClient.PutAsJsonAsync($"/products/{productId}", invalidUpdate);
+        
+        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        var content = await response.Content.ReadAsStringAsync();
+        content.Should().Contain("Name is required");
+    }
+
+    [Fact(DisplayName = "Flujo completo: Crear, Actualizar y Eliminar producto")]
+    public async Task CompleteWorkflow_CreateUpdateDeleteProduct()
+    {
+        // 1. Crear producto
+        var newProduct = new { name = "Producto Temporal", price = 50m, inStock = true };
+        var createResponse = await _httpClient.PostAsJsonAsync("/products", newProduct);
+        createResponse.StatusCode.Should().Be(HttpStatusCode.Created);
+        var created = await createResponse.Content.ReadFromJsonAsync<ProductsResponse>();
+        var productId = created!.Id;
+
+        // 2. Verificar que existe
+        var getResponse = await _httpClient.GetAsync($"/products/{productId}");
+        getResponse.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        // 3. Actualizar
+        var updateData = new { name = "Producto Actualizado", price = 75m, inStock = false };
+        var updateResponse = await _httpClient.PutAsJsonAsync($"/products/{productId}", updateData);
+        updateResponse.StatusCode.Should().Be(HttpStatusCode.OK);
+        var updated = await updateResponse.Content.ReadFromJsonAsync<ProductsResponse>();
+        updated!.Name.Should().Be("Producto Actualizado");
+        updated.Price.Should().Be(75m);
+
+        // 4. Eliminar
+        var deleteResponse = await _httpClient.DeleteAsync($"/products/{productId}");
+        deleteResponse.StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+        // 5. Verificar que ya no existe
+        var verifyResponse = await _httpClient.GetAsync($"/products/{productId}");
+        verifyResponse.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
 }
