@@ -14,7 +14,7 @@ public static class ProductsEndPoints
         app.MapDelete("/products/{id:int}", Delete);
     }
 
-    private static IResult GetAll(IProductService productServices)
+    public static IResult GetAll(IProductService productServices)
     {
         var products = productServices.GetAllProducts();
         var response = products.Select(product =>
