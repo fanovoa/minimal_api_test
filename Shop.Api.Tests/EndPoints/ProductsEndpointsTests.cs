@@ -53,16 +53,40 @@ public class ProductsEndpointsTests
         
         var result = ProductsEndPoints.GetProductById(56, servicesMock.Object);
         
-        var foundProduct = result.Should().BeOfType<NotFound>().Subject;
-        foundProduct.StatusCode.Should().Be(StatusCodes.Status404NotFound);
+        var notFound = result.Should().BeOfType<NotFound>().Subject;
+        notFound.StatusCode.Should().Be(StatusCodes.Status404NotFound);
         
     }
-    [Fact(Skip = "Pendiente de implementación")]
+
+    [Fact]
     public void CreateProduct_ReturnsCreatedWithPayload()
-    {}
-    [Fact(Skip = "Pendiente de implementación")]
+    {
+        var request = new CreateProductRequest("Laptop",1500m,true);
+        var createProduct = new Product(10, request.Name, request.Price, request.InStock);
+        var serviceMock = new Mock<IProductService>();
+        serviceMock.Setup(s => s.CreateProduct(request.Name, request.Price, request.InStock)).Returns(createProduct);
+        
+        var result = ProductsEndPoints.Create(request, serviceMock.Object);
+        var created = result.Should().BeOfType<Created<ProductsResponse>>().Subject;
+        
+        created.StatusCode.Should().Be(StatusCodes.Status201Created);
+        created.Value.Should().BeOfType<ProductsResponse>();
+        created.Value.Should().BeEquivalentTo(new ProductsResponse(createProduct.Id, createProduct.Name,
+            createProduct.Price, createProduct.InStock));
+
+    }
+
+    [Fact]
     public void CreateProduct_ReturnsBadRequest_WhenPriceIsNegative()
-    {}
+    {
+        var request = new CreateProductRequest("Laptop",-1m,true);
+        var serviceMock = new Mock<IProductService>(MockBehavior.Strict);
+        
+        var result = ProductsEndPoints.Create(request, serviceMock.Object);
+      
+        result.Should().BeOfType<BadRequest<string>>().Which.Value.Should().Be("Price must be greater than 0");
+        
+    }
     [Fact(Skip = "Pendiente de implementación")]
     public void UpdateProduct_ReturnsOk_WhenUpdateSucceeds()
     {}

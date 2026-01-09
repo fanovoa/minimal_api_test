@@ -33,7 +33,7 @@ public static class ProductsEndPoints
         return Results.Ok(response);
     }
 
-    private static IResult Create(CreateProductRequest request,IProductService productServices)
+    public static IResult Create(CreateProductRequest request,IProductService productServices)
     {
         if(string.IsNullOrWhiteSpace(request.Name))
             return Results.BadRequest("Name is required");
@@ -65,5 +65,5 @@ public static class ProductsEndPoints
     }
 }   
 
-internal abstract record CreateProductRequest(string Name, decimal Price, bool InStock);
-internal abstract record UpdateProductRequest(string Name, decimal Price, bool InStock);
+public record CreateProductRequest(string Name, decimal Price, bool InStock);
+public record UpdateProductRequest(string Name, decimal Price, bool InStock);
