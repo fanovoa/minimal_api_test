@@ -87,12 +87,40 @@ public class ProductsEndpointsTests
         result.Should().BeOfType<BadRequest<string>>().Which.Value.Should().Be("Price must be greater than 0");
         
     }
-    [Fact(Skip = "Pendiente de implementación")]
+
+    [Fact]
     public void UpdateProduct_ReturnsOk_WhenUpdateSucceeds()
-    {}
-    [Fact(Skip = "Pendiente de implementación")]
+    {
+        const int productId = 1;
+        const string name = "Actualiza producto";
+        const decimal price = 100m;
+        const bool inStock = false;
+        var updatedProduct = new Product(productId, name, price, inStock);
+        var serviceMock = new Mock<IProductService>();
+        serviceMock.Setup(s => s.UpdateProduct(productId,name, price, inStock)).Returns(true);
+        serviceMock.Setup(s => s.GetByIdProduct(productId)).Returns(updatedProduct);
+        
+        var request = new UpdateProductRequest(name, price, inStock);
+        var result = ProductsEndPoints.Update(productId, request, serviceMock.Object);
+        
+        var okResult = result.Should().BeOfType<Ok<ProductsResponse>>().Subject;
+        okResult.StatusCode.Should().Be(StatusCodes.Status200OK);
+        okResult.Value.Should().BeEquivalentTo(new ProductsResponse(updatedProduct.Id, updatedProduct.Name,updatedProduct.Price, updatedProduct.InStock));
+    }
+
+    [Fact]
     public void UpdateProduct_ReturnsNotFound_WhenServiceReturnsFalse()
-    {}
+    {
+        var serviceMock = new Mock<IProductService>();
+        serviceMock.Setup(s => s.UpdateProduct(It.IsAny<int>(),It.IsAny<string>(), It.IsAny<decimal>(), It.IsAny<bool>())).Returns(false);
+        
+        var request = new UpdateProductRequest("Producto actualizado", 100m, true);
+        var result = ProductsEndPoints.Update(99, request, serviceMock.Object);
+        
+        var notFound = result.Should().BeOfType<NotFound>().Subject;
+        notFound.StatusCode.Should().Be(StatusCodes.Status404NotFound);
+        
+    }
     [Fact(Skip = "Pendiente de implementación")]
     public void DeleteProduct_ReturnsNoContent_WhenDeletionSucceeds()
     {}

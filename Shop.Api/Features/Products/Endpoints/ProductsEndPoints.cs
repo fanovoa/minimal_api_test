@@ -46,7 +46,7 @@ public static class ProductsEndPoints
         return Results.Created($"/products/{product.Id}", response);
     }
     
-    private static IResult Update(int id, UpdateProductRequest request,IProductService productServices)
+    public static IResult Update(int id, UpdateProductRequest request,IProductService productServices)
     {
         if(string.IsNullOrWhiteSpace(request.Name))
             return Results.BadRequest("Name is required");
