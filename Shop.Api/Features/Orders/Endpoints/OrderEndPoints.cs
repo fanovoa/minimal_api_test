@@ -12,7 +12,7 @@ public static class OrderEndPoints
         app.MapGet("/orders", GetAllOrders);
     }
 
-    private static IResult GetAllOrders(IOrderServices orderServices, ICustomerService customerServices, IProductService productService)
+    public static IResult GetAllOrders(IOrderServices orderServices, ICustomerService customerServices, IProductService productService)
     {
         var orders = orderServices.GetAll().ToList();
         var customers = customerServices.GetAll().ToList();
