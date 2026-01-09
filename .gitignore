@@ -44,6 +44,12 @@ publish/
 *.pfx
 *.publishsettings
 
+## --- [ Code Coverage ] ---
+CoverageReport/
+coverage.cobertura.xml
+*.coverage
+*.coveragexml
+
 ## --- [ Sistema ] ---
 .DS_Store
 thumbs.db
